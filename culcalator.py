@@ -2,7 +2,7 @@ import math
 import operator
 
 
-def percent_of(percent, amount):
+def percent_of(percent, amount):                        #python မှာ Percent တွက်တာမပါဘူး 
     return amount * (percent / 100)
 
 
@@ -16,7 +16,7 @@ BINARY = {
     "pct": percent_of,
 }
 
-UNARY = {"sqrt": math.sqrt, "log": math.log10}
+UNARY = {"sqrt": math.sqrt, "log": math.log10}              
 
 
 class Calculator:
@@ -39,18 +39,18 @@ class Calculator:
     def calculate(self, expression):
         parts = expression.lower().split()
 
-        if len(parts) == 2 and parts[0] in UNARY:
+        if len(parts) == 2 and parts[0] in UNARY:                       # UNARY တစ်လုံး ထဲတန်ဖိုး 
             name, token = parts
             result = UNARY[name](self._number(token))
 
-        elif len(parts) == 3 and parts[1] in BINARY:
+        elif len(parts) == 3 and parts[1] in BINARY:                    # BINARY တန်ဖိုးနှစ်ခု ဟာတွေအတွက် 
             left, symbol, right = parts
             first = self._number(left)
             second = self._number(right)
             result = BINARY[symbol](first, second)
 
         else:
-            raise ValueError("Try 8 / 2 or sqrt 81. Type help for commands.")
+            raise ValueError("Try 8 / 2 or sqrt 81. Type help for commands.")  
         if not math.isfinite(result):
             raise ValueError("Result is outside the supported range.")
 
@@ -70,7 +70,7 @@ class SessionHistory:
         return list(reversed(self._entries[-10:]))
 
 
-def show_help():
+def show_help():                                                   #Calculator အသုံးပြုနည်း
     print("Binary operators   + - * / % ** pct")
     print("Single-number commands   sqrt, log (base 10)")
     print("Try 15 pct 240 or sqrt 81. Use ans to reuse a result.")
@@ -80,12 +80,12 @@ def run(history):
     print("Type help for commands.")
     while True:
         try:
-            line = input("calc> ").strip()
-        except (EOFError, KeyboardInterrupt):
+            line = input("calc> ").strip()                       #Main(1)အရေးအကြီး ဆုံး 
+        except (EOFError, KeyboardInterrupt):                    #EoFError input ပေးပို့တဲ့ error, KeyboardInterrupt 
             print()
             break
 
-        command = line.lower()
+        command = line.lower()                                   #command စစ်တယ် 
         if command == "quit":
             break
         if not command:
@@ -98,16 +98,16 @@ def run(history):
             if not entries:
                 print("No calculations yet.")
             for expression, result in entries:
-                print(f"{expression} = {result:.12g}")
+                print(f"{expression} = {result:.12g}")           #.12g ကဘာလဲ 
         else:
             try:
                 result = calculator.calculate(line)
                 print(f"= {result:.12g}")
-            except ZeroDivisionError:
+            except ZeroDivisionError:                            #ZeroDivisionError 0 နဲ့ စားရင်ဖြစ်တဲ့ error 
                 print("Cannot divide by zero.")
-            except OverflowError:
+            except OverflowError:                                #OverflowError ans အရမ်းကြီးတာ  
                 print("Result is too large.")
-            except ValueError as error:
+            except ValueError as error:                          #ValueError တန်ဖိုး အမှား                              
                 print(f"Error: {error}")
 
 
